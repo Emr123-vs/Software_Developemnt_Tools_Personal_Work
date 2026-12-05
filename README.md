@@ -1,5 +1,7 @@
 # reading-list
 
+[![build](https://github.com/Emr123-vs/Software_Developemnt_Tools_Personal_Work/actions/workflows/build.yml/badge.svg)](https://github.com/Emr123-vs/Software_Developemnt_Tools_Personal_Work/actions/workflows/build.yml)
+
 A command-line reading list for one person, written in Kotlin and delivered through a
 reproducible Gradle build, a 209-test suite, a coverage gate and a static-analysis gate.
 
@@ -77,6 +79,11 @@ Individual pieces:
 
 `./gradlew build` from a clean clone is the acceptance test for the submission: it must
 succeed with no manual steps beyond a JDK.
+
+The same command runs on GitHub Actions for every push and every pull request
+(`.github/workflows/build.yml`): JDK 17, a cached Gradle home, then `./gradlew build`, with the
+test, coverage and analysis reports uploaded as artefacts. `main` is protected, so a pull
+request cannot merge while the `build` check is red.
 
 ## Run
 
