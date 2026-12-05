@@ -35,7 +35,7 @@ Every entry below is a deliberate decision, recorded next to the setting in
 | Rule | Default | Ours | Reason |
 | --- | --- | --- | --- |
 | `LongMethod` | 60 | 110 | The CLI dispatcher (`CliRunner.execute`) and the CSV row parser are tables of alternatives. Splitting them scatters one decision across several methods and makes the "which command writes what" question harder to answer. |
-| `CyclomaticComplexMethod` | 15 | 30 | Same reason: a `when` over seventeen commands has seventeen branches by construction. |
+| `CyclomaticComplexMethod` | 15 | 30 | Same reason: a `when` over eighteen commands has seventeen branches by construction. |
 | `LongParameterList` (functions/constructors) | 6 | 8 | `Library.importBook` takes the seven independent values of a book. A "draft" wrapper would add a type without adding a constraint. |
 | `TooManyFunctions` (class) | 11 | 40 | `Library` is the aggregate root and the only place the invariants live; splitting it into "queries" and "commands" would put half the invariants in each. |
 
