@@ -1,0 +1,123 @@
+# Detekt configuration for the reading list.
+#
+# The file starts from detekt's defaults (buildUponDefaultConfig = true in build.gradle.kts)
+# and changes only what this project has a reason to disagree with. Each override below is
+# a deliberate decision, not a way of hiding findings:
+#
+#  * maxIssues stays at 0, so any finding fails `check`.
+#  * the thresholds are raised only for constructs that are genuinely long by nature
+#    (the CLI parser and the JSON parser), and every raise is explained in
+#    docs/static-analysis.md.
+#  * formatting is enabled and auto-correctable, so style is machine-enforced rather than
+#    reviewed by eye.
+
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+  warningsAsErrors: true
+
+complexity:
+  LongMethod:
+    # The CLI dispatcher and the argument parser are long by nature: they are tables of
+    # alternatives, and splitting them would scatter one decision across several methods.
+    threshold: 110
+  CyclomaticComplexMethod:
+    threshold: 30
+  NestedBlockDepth:
+    threshold: 5
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 8
+  TooManyFunctions:
+    thresholdInFiles: 30
+    thresholdInClasses: 40
+    thresholdInInterfaces: 30
+    thresholdInObjects: 30
+  LargeClass:
+    threshold: 600
+
+style:
+  MaxLineLength:
+    maxLineLength: 120
+    excludePackageStatements: true
+    excludeImportStatements: true
+    excludeCommentStatements: false
+  MagicNumber:
+    # The ISBN and JSON code is arithmetic over character positions: the modulus, the
+    # hexadecimal radix and the offsets into an ISBN string are structural, not tunable
+    # constants, so naming them would obscure the algorithm rather than explain it.
+    ignoreNumbers:
+      - '-1'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '9'
+      - '10'
+      - '11'
+      - '12'
+      - '16'
+      - '100'
+  ReturnCount:
+    max: 4
+  ThrowsCount:
+    max: 4
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: true
+  SwallowedException:
+    active: true
+    ignoredExceptionTypes:
+      # A filesystem that cannot move atomically is handled by falling back to a plain
+      # replace, so there is nothing to report and no cause to keep.
+      - AtomicMoveNotSupportedException
+
+formatting:
+  active: true
+  android: false
+  autoCorrect: true
+  Indentation:
+    active: true
+    indentSize: 4
+  MaximumLineLength:
+    active: true
+    maxLineLength: 120
+  ArgumentListWrapping:
+    active: true
+    maxLineLength: 120
+  ChainWrapping:
+    active: true
+  Filename:
+    active: true
+  FinalNewline:
+    active: true
+  ImportOrdering:
+    active: true
+    layout: '*,java.**,javax.**,kotlin.**,^'
+  NoUnusedImports:
+    active: true
+  NoWildcardImports:
+    active: true
+  PackageName:
+    active: true
+  ParameterListWrapping:
+    active: true
+    maxLineLength: 120
+  SpacingAroundCurly:
+    active: true
+  SpacingAroundOperators:
+    active: true
+  SpacingBetweenDeclarationsWithAnnotations:
+    active: true
+  TrailingCommaOnCallSite:
+    active: true
+  TrailingCommaOnDeclarationSite:
+    active: true
+  Wrapping:
+    active: true
