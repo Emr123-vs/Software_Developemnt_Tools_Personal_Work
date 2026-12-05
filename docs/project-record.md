@@ -160,7 +160,7 @@ submitted report (exported to PDF).
 | --- | --- | --- |
 | Repository | `main` protected by convention, five PRs merged with `--no-ff` | `git log --graph`, `docs/pull-requests/` |
 | Build | wrapper committed, versions pinned, clean-clone build | `./gradlew build` |
-| Application | 17 sub-commands, validation, persistence, index, trie, queue | `--help`, manual run |
+| Application | 18 sub-commands, validation, persistence, index, trie, queue | `--help`, manual run |
 | Tests | 209 tests, run by the build | `build/reports/tests/test/index.html` |
 | Coverage | 93.1% line, 79.2% branch, gated in `check` | `build/reports/jacoco/test/html/` |
 | Analysis | detekt, zero findings, no baseline, no suppressions | `build/reports/detekt/detekt.html` |

@@ -14,7 +14,7 @@ a script can rely on.
 - `RawArguments`: tokeniser for `--name value`, `--name=value`, repeated options, `--`
   terminator, short aliases (`-h`, `-v`), and a declared set of value-less flags
   (`--suggest`, `--yes`, `--help`, `--version`).
-- `Command` sealed interface: seventeen commands as data classes.
+- `Command` sealed interface: eighteen commands as data classes.
 - `CommandParser`: per-command option sets, required options, positional arity, `--limit`
   bounds, rating parsing, and conflict rules (`--add` and `--remove` of the same tag).
 - `Renderer`: table and JSON output for books, one book, stats and suggestions; ASCII-only.

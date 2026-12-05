@@ -27,3 +27,4 @@ library.json
 
 # Reports produced by CI
 reports/
+.kotlin/
